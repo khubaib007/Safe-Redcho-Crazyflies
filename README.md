@@ -8,6 +8,14 @@ visibility guidance and local hard **HOCBF-QPs**. The hardware receives position
 plus yaw. This is the restored 0.3.0 baseline with scoped Ctrl+C cleanup and the
 verified duplicate-backend startup fix; publication does not relax safety bounds.
 
+## Paper data
+
+- [Primary single-position hardware release](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/single-position-v0.3.0) — November 6 flight data, numerical preview, analysis scripts, and recordings.
+- [Complementary hardware release](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/mission-v0.1.0) — October 30 flight data using separate position and velocity reconstruction.
+- [Companion Gazebo validation](https://github.com/khubaib007/Safe-Redcho-Gazebo-Simulation/releases/tag/single-position-v0.1.0) — six-agent simulation data and validation reports.
+
+Each hardware results ZIP already includes its telemetry. Extract it locally and use the included data; no separate telemetry ZIPs are required.
+
 ## Real flight data replay
 
 ![Single position REDCHO physical flight data replay](docs/single-position/media/Flight_preview_4x.gif)
@@ -45,7 +53,7 @@ bash scripts/redcho_single_mission.sh combined offline
 - [Validation scope and provenance](docs/single-position/VALIDATION.md)
 - [Why duplicate backends blocked readiness](docs/single-position/backend-resolution.md)
 
-The repository remains private. Each edition has its own branch/tag; earlier
+Each edition has its own branch/tag; earlier
 releases remain unchanged. This checkout retains existing first-party packages
 and adds the single-bank package separately in `src/`. Live settings belong in
 ignored `config/local/`; no live captured starts or generated profiles are shipped.
