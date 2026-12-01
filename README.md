@@ -4,23 +4,31 @@ Three-aircraft formation acquisition, height/yaw alignment, translation and surv
 
 **Edition:** `mission-v0.1.0` · **Aircraft:** Three: cf2, cf3, cf4 · **Interface:** Position and yaw
 
-The repository starts private for review. Each tag contains a complete edition
-and guides. The current checkout's controller is identified in `release.json`.
+Each release tag contains a complete edition and its guides. The controller
+in the current checkout is identified in `release.json`.
 
 | Edition | Purpose | Release |
 |---|---|---|
-| Hardware Bringup | Pose/estimator checks, hover, serial swaps | [commissioning](https://github.com/khubaib007/safe-redcho-hardware/releases/tag/commissioning-v0.1.0) |
-| Six-Aircraft Full-State | Original six-agent REDCHO/HOCBF reference control | [flight](https://github.com/khubaib007/safe-redcho-hardware/releases/tag/flight-v0.1.0) |
-| Three-Aircraft Position Control | Three-agent adaptation and slow handover | [three](https://github.com/khubaib007/safe-redcho-hardware/releases/tag/three-v0.1.0) |
-| Formation Acquisition | Current mission and surveyed obstacle experiments | [mission](https://github.com/khubaib007/safe-redcho-hardware/releases/tag/mission-v0.1.0) |
-| Single Position REDCHO | Separate single-bank hardware baseline, formation and HOCBF-QP | [single-position-v0.3.0](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/single-position-v0.3.0) |
+| Hardware Bringup | Pose/estimator checks, hover, serial swaps | [commissioning](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/commissioning-v0.1.0) |
+| Six-Aircraft Full-State | Original six-agent REDCHO/HOCBF reference control | [flight](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/flight-v0.1.0) |
+| Three-Aircraft Position Control | Three-agent adaptation and slow handover | [three](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/three-v0.1.0) |
+| Formation Acquisition | Complementary formation acquisition and surveyed obstacle experiments | [mission](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/mission-v0.1.0) |
+| Single Position REDCHO | Primary hardware experiment: single position bank, formation and HOCBF-QP | [single-position-v0.3.0](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/single-position-v0.3.0) |
+
+## Paper data
+
+- [Primary single-position hardware release](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/single-position-v0.3.0) — November 6 flight data, numerical preview, analysis scripts, and recordings.
+- [Complementary hardware release](https://github.com/khubaib007/Safe-Redcho-Crazyflies/releases/tag/mission-v0.1.0) — October 30 flight data using separate position and velocity reconstruction.
+- [Companion Gazebo validation](https://github.com/khubaib007/Safe-Redcho-Gazebo-Simulation/releases/tag/single-position-v0.1.0) — six-agent simulation data and validation reports.
+
+Each hardware results ZIP already includes its telemetry. Extract it locally and use the included data; no separate telemetry ZIPs are required.
 
 ## Start offline: no ROS or aircraft needed
 
 Ubuntu 24.04 / Python 3.12:
 
 ```bash
-git clone --branch mission-v0.1.0 --depth 1 https://github.com/khubaib007/safe-redcho-hardware.git safe-redcho-hw-mission
+git clone --branch mission-v0.1.0 --depth 1 https://github.com/khubaib007/Safe-Redcho-Crazyflies.git safe-redcho-hw-mission
 cd safe-redcho-hw-mission
 bash scripts/setup.sh offline
 bash scripts/verify.sh
@@ -85,7 +93,7 @@ First-party code is [MIT licensed](LICENSE); fetched dependencies retain their
 own upstream license files. No full experiment datasets, virtual environments,
 editor indexes, radio credentials or generated build products are source commits.
 
-Companion project: [Safe REDCHO simulation](https://github.com/khubaib007/safe-redcho-simulation). Its native motor-level simulation validation is separate from hardware commissioning.
+Companion project: [Safe REDCHO simulation](https://github.com/khubaib007/Safe-Redcho-Gazebo-Simulation). Its native motor-level simulation validation is separate from hardware commissioning.
 
 The new single-bank package and complete run guide are on the
 [`single-position` branch](https://github.com/khubaib007/Safe-Redcho-Crazyflies/tree/single-position/src/safe_redcho_single_mission)
